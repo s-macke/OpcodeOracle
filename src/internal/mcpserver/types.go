@@ -44,7 +44,7 @@ type RemoveHeadlineArgs struct {
 type AddSymbolArgs struct {
 	Address    string  `json:"address" jsonschema:"Address in hex (e.g. '$C000' or '0xC000')"`
 	Name       string  `json:"name" jsonschema:"Symbol name (e.g. 'init_screen', 'sprite_x', 'VIC_CTRL1')"`
-	SymbolType *string `json:"symbol_type,omitempty" jsonschema:"Type of symbol,enum=subroutine,enum=label,enum=byte,enum=word"`
+	SymbolType *string `json:"symbol_type,omitempty" jsonschema:"Omit to keep the existing type when renaming. New symbols default to label.,enum=subroutine,enum=label,enum=byte,enum=word"`
 }
 
 // RemoveSymbolArgs are the arguments for the remove_symbol tool.

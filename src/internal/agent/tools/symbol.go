@@ -48,7 +48,7 @@ func (t *AddSymbolTool) Info(_ context.Context) (*schema.ToolInfo, error) {
 			},
 			"symbol_type": {
 				Type:     schema.String,
-				Desc:     "Type of symbol",
+				Desc:     "Omit to keep the existing type when renaming. New symbols default to label.",
 				Enum:     []string{"subroutine", "label", "byte", "word"},
 				Required: false,
 			},
@@ -75,12 +75,17 @@ func (t *AddSymbolTool) InvokableRun(_ context.Context, argumentsInJSON string, 
 		return "Error: name cannot be empty", nil
 	}
 
-	// Determine symbol type
-	symType := symbols.SymbolLabel
+	var symType symbols.SymbolType
 	switch strings.ToLower(params.SymbolType) {
+	case "":
+		if existing, ok := t.ctx.State.Symbols.At(addr); ok {
+			symType = existing.Type
+		} else {
+			symType = symbols.SymbolLabel
+		}
 	case "subroutine", "sub":
 		symType = symbols.SymbolSubroutine
-	case "label", "":
+	case "label":
 		symType = symbols.SymbolLabel
 	case "byte":
 		symType = symbols.SymbolByte
