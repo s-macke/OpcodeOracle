@@ -2,6 +2,9 @@ module opcodeoracle
 
 go 1.24
 
+// Go 1.24.0 cannot link Sonic (golang/go#71705).
+toolchain go1.24.1
+
 require (
 	github.com/cloudwego/eino v0.7.30
 	github.com/cloudwego/eino-ext/components/model/claude v0.1.15
@@ -35,8 +38,8 @@ require (
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.1 // indirect
 	github.com/bytedance/gopkg v0.1.3 // indirect
-	github.com/bytedance/sonic v1.14.1 // indirect
-	github.com/bytedance/sonic/loader v0.3.0 // indirect
+	github.com/bytedance/sonic v1.16.0 // indirect
+	github.com/bytedance/sonic/loader v0.5.3 // indirect
 	github.com/cloudwego/base64x v0.1.6 // indirect
 	github.com/cloudwego/eino-ext/libs/acl/openai v0.1.13 // indirect
 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
